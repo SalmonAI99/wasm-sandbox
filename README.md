@@ -83,3 +83,4 @@ python3 tests/smoke.py
 ```
 
 The smoke test uses Python's standard library to run a mock Chat Completions endpoint on loopback. It needs permission to bind a local TCP socket and takes about 30 seconds to verify the shell timeout.
+# wasm-sandbox
