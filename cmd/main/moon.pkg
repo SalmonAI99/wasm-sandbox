@@ -1,0 +1,11 @@
+import {
+  "moonbitlang/core/async",
+  "moonbitlang/core/async/http",
+  "wjx/nano-moon-agent" @agent,
+}
+
+pkgtype(kind: "executable")
+
+options(
+  "allow-experimental-packages": true,
+)
