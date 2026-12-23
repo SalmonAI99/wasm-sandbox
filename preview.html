@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; media-src data:; base-uri 'none'; form-action 'none'">
+<title>Interactive HTML preview</title>
+<style>body{margin:0}iframe{display:block;border:0;width:100%;height:100vh}</style>
+</head>
+<body>
+<!-- This page has its own CSP so the editor never needs inline script privileges.
+     Its sandboxed child inherits this policy and receives only the selected HTML. -->
+<script>
+addEventListener('message', event => {
+  if (parent === window || event.source !== parent || typeof event.data !== 'string') return
+  const frame = document.createElement('iframe')
+  frame.title = 'Running HTML'
+  frame.sandbox = 'allow-scripts'
+  frame.referrerPolicy = 'no-referrer'
+  frame.srcdoc = event.data
+  document.body.append(frame)
+}, {once:true})
+</script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Moon Notebook</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<aside>
+  <div class="brand">
+    <svg width="24" height="24" viewBox="0 0 32 32" fill="currentColor"><path d="M26 21A14 14 0 0 1 13 3a14 14 0 1 0 16 18Z"/><path d="M23 1Q23 9 31 10Q23 10 22 19Q22 11 14 10Q22 9 23 1Z"/></svg>
+    <strong id="vault">Moon Notebook</strong>
+    <button id="new-folder" title="New folder" aria-label="New folder"></button>
+    <button id="new" title="New note" aria-label="New note"></button>
+  </div>
+  <nav id="files"></nav>
+  <footer><button id="folder" title="Open folder">Open folder</button><button id="settings" title="Settings"></button></footer>
+</aside>
+<div id="shade"></div>
+<main>
+  <header>
+    <button id="menu" title="Toggle sidebar"></button>
+    <button id="back" title="Go back"></button>
+    <button id="forward" title="Go forward"></button>
+    <span id="path"></span>
+    <span id="saved" role="status"></span>
+    <button id="artifact" title="Download artifact" hidden>Download</button>
+    <button id="run" title="Run the current line or the only request in this note">Run</button>
+  </header>
+  <section>
+    <article>
+      <h1 id="title"></h1>
+      <p id="agent-hint" hidden>The text below the properties is the system prompt for new sessions.</p>
+      <div id="editor"></div>
+    </article>
+  </section>
+  <div id="status"><span id="hint"></span><span id="mode"></span></div>
+</main>
+<dialog id="create">
+  <form method="dialog">
+    <label id="create-label" for="name">New note</label>
+    <input id="name" required placeholder="Note name or folder/name" autocomplete="off">
+    <label id="agent-option"><input id="as-agent" type="checkbox">Create as agent</label>
+    <footer><button type="button" data-dismiss>Cancel</button><button class="primary">Create</button></footer>
+  </form>
+</dialog>
+<dialog id="config">
+  <h2>Settings</h2>
+  <label for="base">API base</label>
+  <input id="base" type="url" spellcheck="false" autocomplete="off" required>
+  <div class="setting-row">
+    <label for="key">API key</label>
+    <label id="gateway-option" hidden><input id="gateway" type="checkbox">Use server key</label>
+  </div>
+  <input id="key" type="password" autocomplete="off">
+  <label for="model">Default model</label>
+  <div class="setting-row">
+    <input id="model" required maxlength="256" spellcheck="false" autocomplete="off">
+    <button id="choose" aria-expanded="false" aria-controls="models">Choose…</button>
+  </div>
+  <div id="models" hidden></div>
+  <div class="setting-row reply-budget">
+    <label for="reply-limit">Reply limit</label>
+    <select id="reply-limit" title="Longer replies can cost more. Your model may stop earlier.">
+      <option value="0">Auto · 4,096 or 8,192 for SVG</option>
+      <option value="4096">4,096 tokens</option>
+      <option value="8192">8,192 tokens</option>
+      <option value="16384">16,384 tokens</option>
+    </select>
+  </div>
+  <p id="provider-error" role="alert" hidden></p>
+  <label for="tavily-key">Tavily API key</label>
+  <input id="tavily-key" type="password" autocomplete="off" placeholder="Required for web search">
+  <p>Agents with <code>web: search</code> can send multiple queries based on your notes to Tavily. Each search may cost credits. <a href="?example=search" target="_blank" rel="noopener">Try web search</a></p>
+  <p>Manual keys clear on reload. Without a model key, search agents show sources and other agents use local excerpts.</p>
+  <p>Live runs send requests, note context, agent instructions, history, memory and tool results to this provider. Agents with <code>vault: read</code> can send other notes. Delegates can incur extra charges. Only run trusted files.</p>
+  <p><a href="?example=live" target="_blank" rel="noopener">Live Visualizer</a> · <a href="?example=preview" target="_blank" rel="noopener">Try HTML and Typst</a> · <a href="./typst-notices.txt" target="_blank" rel="noopener">Typst licenses</a></p>
+  <button id="browser">Switch to browser notebook</button>
+  <button id="export">Export notebook ZIP</button>
+  <footer><button data-dismiss>Cancel</button><button class="primary" id="apply">Apply</button></footer>
+</dialog>
+<div id="message" role="status" hidden></div>
+</body>
+</html>
