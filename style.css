@@ -122,8 +122,11 @@ dialog h2 {margin:0 0 14px}
 dialog p {color:var(--muted);font-size:13px}
 dialog footer {justify-content:flex-end;gap:10px;margin-top:18px}
 label {display:block;font-weight:600;margin-bottom:6px}
-#agent-option {display:flex;align-items:center;gap:7px;margin:4px 0 18px;font-weight:400}
-#as-agent {width:auto;margin:0;accent-color:var(--purple)}
+#file-types {display:flex;gap:3px;padding:3px;border-radius:9px;background:#f3f2f6}
+#file-types label {position:relative;flex:1;cursor:pointer;margin:0;padding:6px 0;border-radius:6px;text-align:center;color:#666471;font-weight:500}
+#file-types input {position:absolute;inset:0;opacity:0;cursor:pointer;margin:0}
+#file-types label:has(:checked) {background:white;color:var(--purple);box-shadow:0 1px 3px #28243820;font-weight:600}
+#file-types label:has(:focus-visible) {outline:2px solid #a293f4}
 input {display:block;width:100%;border:1px solid #dddde7;padding:9px 12px;border-radius:7px;margin-bottom:15px}
 .setting-row,#gateway-option {display:flex;align-items:center;justify-content:space-between;gap:8px}
 .reply-budget {margin:12px 0}

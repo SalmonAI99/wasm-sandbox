@@ -45,7 +45,12 @@
   <form method="dialog">
     <label id="create-label" for="name">New note</label>
     <input id="name" required placeholder="Note name or folder/name" autocomplete="off">
-    <label id="agent-option"><input id="as-agent" type="checkbox">Create as agent</label>
+    <div id="file-types" role="radiogroup" aria-label="File type">
+      <label><input id="as-note" name="kind" type="radio" value="note" checked>Note</label>
+      <label><input id="as-agent" name="kind" type="radio" value="agent">Agent</label>
+      <label><input id="as-tool" name="kind" type="radio" value="tool">Tool</label>
+      <label><input id="as-skill" name="kind" type="radio" value="skill">Skill</label>
+    </div>
     <footer><button type="button" data-dismiss>Cancel</button><button class="primary">Create</button></footer>
   </form>
 </dialog>
