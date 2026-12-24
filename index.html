@@ -7,6 +7,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Moon Notebook</title>
 <link rel="icon" href="data:,">
+<script src="./theme.js"></script>
 <link rel="stylesheet" href="./style.css">
 <script type="module" src="./app.js"></script>
 </head>
@@ -30,32 +31,53 @@
     <span id="path"></span>
     <span id="saved" role="status"></span>
     <button id="artifact" title="Download artifact" hidden>Download</button>
+    <button id="view-mode" aria-label="Reading view" title="Reading view"></button>
     <button id="run" title="Run the current line or the only request in this note">Run</button>
+    <button id="file-menu" title="File actions" aria-label="File actions" popovertarget="actions"></button>
   </header>
   <section>
     <article>
-      <h1 id="title"></h1>
+      <h1 id="title" title="Rename"></h1>
+      <form id="create" hidden>
+        <input id="name" aria-label="File name" autocomplete="off" spellcheck="false" aria-describedby="name-error">
+        <div id="name-error" role="alert" hidden></div>
+      </form>
+      <div id="draft-body" hidden>Start writing…</div>
       <p id="agent-hint" hidden>The text below the properties is the system prompt for new sessions.</p>
       <div id="editor"></div>
     </article>
   </section>
+  <div id="activity" role="status" class="sr-only"></div>
   <div id="status"><span id="hint"></span><span id="mode"></span></div>
 </main>
-<dialog id="create">
+<dialog id="folder-dialog">
   <form method="dialog">
-    <label id="create-label" for="name">New note</label>
-    <input id="name" required placeholder="Note name or folder/name" autocomplete="off">
-    <div id="file-types" role="radiogroup" aria-label="File type">
-      <label><input id="as-note" name="kind" type="radio" value="note" checked>Note</label>
-      <label><input id="as-agent" name="kind" type="radio" value="agent">Agent</label>
-      <label><input id="as-tool" name="kind" type="radio" value="tool">Tool</label>
-      <label><input id="as-skill" name="kind" type="radio" value="skill">Skill</label>
-    </div>
+    <label for="folder-name">New folder</label>
+    <input id="folder-name" required placeholder="Folder name or parent/folder" autocomplete="off">
     <footer><button type="button" data-dismiss>Cancel</button><button class="primary">Create</button></footer>
   </form>
 </dialog>
+<div id="actions" popover>
+  <button id="rename">Rename</button>
+  <button id="move">Move file…</button>
+  <hr>
+  <button data-new="agent">New agent</button>
+  <button data-new="skill">New skill</button>
+  <button data-new="tool">New tool</button>
+</div>
+<dialog id="move-dialog">
+  <h2>Move file</h2>
+  <label for="destination">Destination</label>
+  <select id="destination"></select>
+  <footer><button data-dismiss>Cancel</button><button class="primary" id="confirm-move">Move</button></footer>
+</dialog>
+<div popover id="url-menu"><a target="_blank" rel="noopener noreferrer">Open link ↗</a></div>
 <dialog id="config">
   <h2>Settings</h2>
+  <div class="setting-row reply-budget">
+    <label for="theme">Appearance</label>
+    <select id="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option><option value="paper">Paper</option></select>
+  </div>
   <label for="base">API base</label>
   <input id="base" type="url" spellcheck="false" autocomplete="off" required>
   <div class="setting-row">
