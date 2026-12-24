@@ -20,7 +20,11 @@
     <button id="new" title="New note" aria-label="New note"></button>
   </div>
   <nav id="files"></nav>
-  <footer><button id="folder" title="Open folder">Open folder</button><button id="settings" title="Settings"></button></footer>
+  <footer>
+    <button id="folder" title="Open folder">Open folder</button>
+    <button id="search" title="Quick open · Ctrl / Cmd + O" aria-label="Quick open" aria-keyshortcuts="Control+o Meta+o"></button>
+    <button id="settings" title="Settings"></button>
+  </footer>
 </aside>
 <div id="shade"></div>
 <main>
@@ -50,6 +54,13 @@
   <div id="activity" role="status" class="sr-only"></div>
   <div id="status"><span id="hint"></span><span id="mode"></span></div>
 </main>
+<div id="item-preview" popover="manual" role="tooltip"></div>
+<dialog id="quick-open" aria-label="Quick open">
+  <input id="query" type="text" role="combobox" aria-label="Search notebook" aria-expanded="true" aria-autocomplete="list" aria-controls="matches" autocomplete="off" autofocus spellcheck="false" placeholder="Search files, agents and sessions…">
+  <div id="matches" role="listbox" aria-label="Notebook items"></div>
+  <p id="no-matches" role="status" hidden>No matching items</p>
+  <footer><button data-dismiss>Cancel</button></footer>
+</dialog>
 <dialog id="folder-dialog">
   <form method="dialog">
     <label for="folder-name">New folder</label>

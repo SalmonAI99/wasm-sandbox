@@ -4,6 +4,7 @@
   --ink:light-dark(#28272e,#f0eff5); --text:light-dark(#373641,#dad8e2);
   --muted:light-dark(#696775,#b2afbf); --edge:light-dark(#e6e5ec,#3d3c47);
   --purple:light-dark(#674bc5,#bba6ff); --soft:light-dark(#ede9fb,#3c345a);
+  --file:light-dark(#575766,#c3c1cf); --session:light-dark(#10736b,#74d8ca);
   --danger:light-dark(#9a2949,#ff9fb9); --focus:color-mix(in srgb,var(--purple) 65%,var(--bg));
   --shade:color-mix(in srgb,var(--ink) 6%,var(--bg));
   --string:light-dark(#176955,#8bddbd); --number:light-dark(#a44e0b,#ffb775);
@@ -17,6 +18,7 @@
 :root[data-theme=paper] {
   color-scheme:light; --bg:#fdf9ed; --panel:#f4eddd; --ink:#332e25; --text:#4e493f;
   --muted:#706751; --edge:#e2d9c3; --purple:#795627; --soft:#f3e4c5;
+  --file:#655e50; --session:#216b60;
 }
 * {box-sizing:border-box}
 [hidden] {display:none!important}
@@ -39,8 +41,15 @@ aside {width:238px;flex:none;background:var(--panel);border-right:1px solid var(
 nav {overflow:auto;flex:1;padding:14px 0}
 nav button {width:100%;padding:7px 11px;gap:10px;text-align:left;font-size:14px;margin-bottom:2px}
 nav svg {color:var(--muted)}
-nav button.active {background:var(--soft);color:var(--purple);font-weight:550}
-nav .active svg,nav .agent svg,nav .session svg {color:var(--purple)}
+[data-kind] {--item-color:var(--muted)}
+[data-kind=note] {--item-color:var(--file)}
+[data-kind=agent] {--item-color:var(--purple)}
+[data-kind=session] {--item-color:var(--session)}
+.item-icon {width:16px;height:16px;stroke-width:1.75;color:var(--item-color);flex:none}
+nav button.file {color:var(--text)}
+nav button.active,nav button.related {background:color-mix(in srgb,var(--item-color) 10%,var(--bg))}
+nav button.active {font-weight:600;color:var(--ink)}
+nav button.related {box-shadow:inset 2px 0 var(--item-color)}
 nav details>details,nav details>button {margin-left:14px;width:calc(100% - 14px)}
 nav summary {cursor:pointer;display:flex;align-items:center;gap:3px;padding:4px 3px;border-radius:6px;font-weight:500;color:var(--muted)}
 nav summary::-webkit-details-marker {display:none}
@@ -55,6 +64,7 @@ nav summary button:hover svg {color:var(--purple)}
 @media(hover:hover) and (min-width:761px){nav summary:not(:hover):not(:focus-within) button {opacity:0}}
 nav span,#path,#vault {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 aside footer {border-top:1px solid var(--edge);padding:10px 0;justify-content:space-between;font-size:13px}
+#folder {margin-right:auto}
 main {flex:1;min-width:0}
 header {padding:0 18px;gap:4px;border-bottom:1px solid var(--edge);font-size:13px;color:var(--muted)}
 #menu {margin-right:8px}
@@ -91,9 +101,29 @@ h1 {font-size:34px;letter-spacing:-1px;line-height:1.22;margin:0 0 22px;overflow
 .cm-editor .md-start.md-end {border-radius:9px}
 .cm-editor .md-fence {line-height:4px;min-height:0}
 .cm-editor .md-language {font:600 12px/1.8 ui-monospace,monospace;color:var(--muted);padding-bottom:5px}
-.wikilink {color:var(--purple);cursor:pointer;text-decoration:underline;text-decoration-color:var(--focus);text-underline-offset:3px}
-.wikilink:hover {text-decoration-color:currentColor}
+.wikilink {color:var(--item-color);cursor:pointer;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 40%,transparent);text-underline-offset:3px;border-radius:4px;transition:background-color .12s,text-decoration-color .12s}
+.wikilink:is(:hover,:focus-visible) {text-decoration-color:currentColor;background:color-mix(in srgb,currentColor 8%,transparent)}
+.wikilink .item-icon {width:.96em;height:.96em;vertical-align:-.13em;margin-right:.28em;pointer-events:none}
+.chain-arrow {color:var(--muted);padding-inline:.18em}
+@media(max-width:474px) {
+  .chain-arrow {display:block;width:1em;padding:0;line-height:1;transform:rotate(90deg)}
+}
 .wikilink.missing {text-decoration-style:dashed;color:var(--muted)}
+.wikilink.link-source {cursor:text;background:none}
+#item-preview {position:fixed;inset:auto;margin:0;max-width:min(310px,100vw - 16px);border:1px solid var(--edge);border-radius:9px;padding:11px 14px;color:var(--ink);background:var(--bg);box-shadow:0 5px 24px #211d3a21;font-size:13px;line-height:1.5;overflow-wrap:anywhere;pointer-events:none}
+#item-preview strong {display:flex;align-items:center;gap:7px;font-weight:600}
+#item-preview div {color:var(--muted);margin-top:3px}
+#item-preview p {display:-webkit-box;margin:6px 0 0;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;color:var(--text)}
+#quick-open {width:min(510px,94vw);margin:12vh auto auto;padding:10px}
+#quick-open input {border:0;font-size:16px;padding:10px;margin-bottom:8px}
+#matches {max-height:50dvh;overflow:auto}
+#matches [role=option] {display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:6px;cursor:pointer}
+#matches [aria-selected=true] {background:var(--soft)}
+#matches [role=option]:hover {background:var(--shade)}
+#matches span {flex:1;min-width:0;overflow-wrap:anywhere}
+#matches small {display:block;font-size:12px;color:var(--muted)}
+#no-matches {text-align:center}
+#quick-open footer {border-top:1px solid var(--edge);padding-top:6px;margin-top:8px}
 .svg-preview {display:block;width:100%;padding:14px 0;border-radius:0}
 button.svg-preview:hover:not(:disabled) {background:none}
 .svg-preview img {display:block;width:100%;height:auto;max-height:75vh;object-fit:contain;border-radius:12px}
@@ -127,7 +157,9 @@ button.svg-preview:hover:not(:disabled) {background:none}
 #editor .cm-tooltip-autocomplete li[role=option] {padding:6px 10px;border-radius:5px;display:flex;align-items:center}
 #editor .cm-tooltip-autocomplete ul li[aria-selected] {background:var(--soft);color:var(--ink)}
 .cm-completionLabel {overflow:hidden;text-overflow:ellipsis}
-#editor .cm-completionDetail {margin-left:auto;padding-left:20px;font-size:12px;font-style:normal;color:var(--muted);text-transform:capitalize}
+.cm-tooltip-autocomplete .item-icon {margin-right:8px}
+#editor .cm-completionDetail {margin-left:auto;padding-left:20px;font-size:12px;font-style:normal;color:var(--muted)}
+#editor .cm-completionDetail::first-letter {text-transform:uppercase}
 #status {padding:8px 22px 10px;gap:12px;font-size:12px;color:var(--muted);justify-content:space-between}
 #hint {white-space:pre-wrap;overflow-wrap:anywhere}
 #mode {overflow-wrap:anywhere;text-align:right}
