@@ -91,9 +91,17 @@ h1 {font-size:34px;letter-spacing:-1px;line-height:1.22;margin:0 0 22px;overflow
 .InlineCode {background:var(--shade);color:var(--purple);border-radius:4px;padding:.1em .28em}
 .md-line {display:block;min-height:1lh}
 .cm-editor .md-quote {border-inline-start:3px solid var(--focus);padding-inline-start:14px;color:var(--muted)}
-.cm-editor .md-list {padding-inline-start:1.3em;text-indent:-1.3em}
-.cm-editor .md-quote.md-list {padding-inline-start:calc(14px + 1.3em)}
-.md-bullet {display:inline-block;width:1.3em;text-align:center;text-indent:0;color:var(--purple);font-weight:700}
+.cm-editor .md-list {
+  --indent:min(calc(var(--list-depth) * 1.75em),42vw);
+  --marker:calc(1.3em + var(--extra-digits) * .6em);
+  --hanging:calc(var(--indent) + var(--marker));
+  padding-inline-start:calc(var(--quote-offset,0px) + var(--hanging));
+  text-indent:calc(-1 * var(--hanging))
+}
+.cm-editor .md-quote.md-list {--quote-offset:14px}
+.md-indent,.md-marker,.md-bullet {display:inline-block;text-indent:0;white-space:pre;width:var(--marker)}
+.md-indent {width:var(--indent)}
+.md-bullet {text-align:center;color:var(--purple);font-weight:700}
 .md-rule {background:linear-gradient(var(--edge),var(--edge)) center/100% 1px no-repeat}
 .cm-editor .md-code {padding:0 16px;background:var(--panel);font:14px/1.6 ui-monospace,monospace;color:var(--text);tab-size:4}
 .cm-editor .md-start {border-radius:9px 9px 0 0;padding-top:10px}
@@ -237,6 +245,7 @@ nav .file {touch-action:pan-y}
 .reading .cm-content {cursor:text}
 .reading .cm-placeholder {visibility:hidden}
 #editor .md-task {display:inline-block;width:16px;height:16px;margin:0 7px 0 0;vertical-align:-2px;cursor:pointer;accent-color:var(--purple)}
+#editor .md-list .md-task {margin-inline:0 calc(var(--marker) - 16px)}
 #editor .md-task:disabled {cursor:default}
 #editor .md-complete {text-decoration:line-through;color:var(--muted)}
 #editor .md-link {color:var(--purple);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--focus);cursor:pointer}
